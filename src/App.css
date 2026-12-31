@@ -6,6 +6,7 @@ body {
   color: #222;
 }
 
+/* ---------- Top bar ---------- */
 .topbar {
   background: #007bff;
   color: white;
@@ -16,7 +17,7 @@ body {
   flex-wrap: wrap;
 }
 .topbar h1 { margin: 0; font-size: 20px; }
-.topbar nav { display: flex; gap: 8px; }
+.topbar nav { display: flex; gap: 8px; align-items: center; }
 .topbar button {
   background: rgba(255,255,255,0.15);
   color: white;
@@ -28,9 +29,11 @@ body {
 }
 .topbar button:hover { background: rgba(255,255,255,0.3); }
 .topbar button.active { background: white; color: #007bff; font-weight: bold; }
+.logout-btn { background: #dc3545 !important; }
+.logout-btn:hover { background: #b02a37 !important; }
 
+/* ---------- Tables ---------- */
 .content { padding: 24px; }
-
 table {
   width: 100%;
   border-collapse: collapse;
@@ -44,3 +47,53 @@ th, td {
   font-size: 14px;
 }
 th { background: #f8f9fa; color: #333; font-weight: 600; }
+
+/* ---------- Login ---------- */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f0f2f5;
+}
+.login-box {
+  background: white;
+  padding: 32px 28px;
+  border-radius: 10px;
+  width: 340px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.login-box h2 {
+  margin: 0 0 8px 0;
+  text-align: center;
+  color: #333;
+}
+.login-box input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.login-box button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #007bff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.login-box button:hover { background: #0062cc; }
+.login-box button:disabled { background: #6c757d; cursor: not-allowed; }
+.login-error {
+  color: #721c24;
+  background: #f8d7da;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0;
+}

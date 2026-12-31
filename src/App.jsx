@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import Login from "./Login";
 import {
+  clearCredentials,
   fetchStudents,
   fetchCourses,
   fetchTutors,
@@ -10,6 +12,7 @@ import {
 import "./App.css";
 
 function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
   const [tab, setTab] = useState("students");
   const [data, setData] = useState({
     students: [],
@@ -19,30 +22,50 @@ function App() {
     results: [],
     allocations: [],
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    async function loadAll() {
-      try {
-        const [students, courses, tutors, enrollments, results, allocations] =
-          await Promise.all([
-            fetchStudents(),
-            fetchCourses(),
-            fetchTutors(),
-            fetchEnrollments(),
-            fetchResults(),
-            fetchAllocations(),
-          ]);
-        setData({ students, courses, tutors, enrollments, results, allocations });
-      } catch (err) {
-        setError(err.message || "Failed to load data");
-      } finally {
-        setLoading(false);
-      }
+  async function loadAll() {
+    setLoading(true);
+    setError(null);
+    try {
+      const [students, courses, tutors, enrollments, results, allocations] =
+        await Promise.all([
+          fetchStudents(),
+          fetchCourses(),
+          fetchTutors(),
+          fetchEnrollments(),
+          fetchResults(),
+          fetchAllocations(),
+        ]);
+      setData({ students, courses, tutors, enrollments, results, allocations });
+    } catch (err) {
+      setError(err.message || "Failed to load data");
+    } finally {
+      setLoading(false);
     }
-    loadAll();
-  }, []);
+  }
+
+  useEffect(() => {
+    if (loggedIn) loadAll();
+  }, [loggedIn]);
+
+  function handleLogout() {
+    clearCredentials();
+    setLoggedIn(false);
+    setData({
+      students: [],
+      courses: [],
+      tutors: [],
+      enrollments: [],
+      results: [],
+      allocations: [],
+    });
+  }
+
+  if (!loggedIn) {
+    return <Login onSuccess={() => setLoggedIn(true)} />;
+  }
 
   if (loading) return <p style={{ padding: 20 }}>Loading…</p>;
   if (error) return <p style={{ padding: 20, color: "red" }}>Error: {error}</p>;
@@ -61,6 +84,7 @@ function App() {
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
+          <button onClick={handleLogout} className="logout-btn">Logout</button>
         </nav>
       </header>
 
